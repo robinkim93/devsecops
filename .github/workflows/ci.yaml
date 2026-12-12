@@ -1,7 +1,14 @@
 name: "test"
 on: "push"
 jobs:
-  test:
+  gitleaks-detect:
     runs-on: ubuntu-latest
     steps: 
-      - run: echo "실행완료"
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: download gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
