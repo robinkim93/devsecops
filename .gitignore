@@ -1,4 +1,5 @@
 docs
 gitleaks-test
-.envgitleaks-result
+.env
+gitleaks-result
 __pycache__
