@@ -42,8 +42,6 @@ brew install uv gitleaks node
 uv run src/main.py https://github.com/소유자/저장소
 ```
 
-`requirements.txt`는 설치하지 마세요. CI의 Trivy 검사를 시험하려고 취약한 옛 버전을 적어 둔 파일입니다.
-
 ## 검사 방식
 
 1. 저장소의 최신 코드를 zip 파일로 내려받습니다.
