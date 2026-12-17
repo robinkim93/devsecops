@@ -15,7 +15,10 @@ jobs:
     container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v7
-      - run: semgrep scan --config p/python
+      - name: python scan
+        run: semgrep scan --config p/python
+      - name: typescript scan
+        run: semgrep scan --config p/typescript
   trivy-scan:
     runs-on: ubuntu-latest
     steps:
