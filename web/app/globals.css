@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  /* 한국어가 낱말 중간에서 꺾이지 않게 한다. */
+  body {
+    word-break: keep-all;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-zinc-100;
+  }
+}
