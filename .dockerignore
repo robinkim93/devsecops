@@ -1,0 +1,6 @@
+.env
+.git 
+.venv 
+web
+docs
+gitleaks-result
