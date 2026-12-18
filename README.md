@@ -2,6 +2,8 @@
 
 GitHub 공개 저장소의 주소를 넣으면 코드에 적힌 API 키나 비밀번호를 찾아 주는 서비스입니다. 찾은 위치와 설명, 고칠 순서를 한국어와 영어로 보여 줍니다. 지금은 내 컴퓨터에서만 동작합니다.
 
+![첫 화면](images/landing.jpg)
+
 ![검사가 끝난 화면](images/scan-result.jpg)
 
 ## 실행 방법
@@ -111,10 +113,24 @@ curl http://127.0.0.1:8000/scans \
 
 `web` 폴더에 있습니다. Next.js로 만든 정적 파일을 API 서버가 보여 줍니다. [EnvShare](https://github.com/chronark/envshare) 템플릿(MIT)을 고쳐 만들었습니다. 원본 라이선스는 [web/LICENSE](web/LICENSE)에 있습니다.
 
-화면을 고치면서 바로 보려면 API 서버를 켠 채로 아래 명령을 실행하고 http://localhost:3000 을 엽니다.
+첫 화면은 위에서부터 네 구역입니다.
+
+1. 저장소 주소를 넣는 칸과 검사하기 버튼
+2. 보안 문제의 종류가 흐르는 구역. 가운데 선을 지나면 Codestray가 찾는 종류만 밝아집니다.
+3. 검사 과정을 보여 주는 예시 상자. 주소 입력, 검사, 찾은 값, 고칠 순서가 차례로 자동 재생됩니다. 예시이며 실제 검사 결과가 아닙니다.
+4. 검사하기 전에 알아 둘 것
+
+화면을 고치면서 바로 보려면 API 서버를 켠 채로 아래 명령을 실행하고 http://localhost:3000 을 엽니다. http://127.0.0.1:3000 으로 열어도 됩니다.
 
 ```bash
 npm --prefix web run dev
 ```
 
+로고는 `web/app/components/logo.tsx`에, 브라우저 탭 아이콘은 `web/app/icon.svg`에 있습니다.
+
 화면 문구는 `web/lib/i18n.ts`에 있습니다. 위험 설명과 고칠 순서는 `src/explains.py`에, 오류 문구는 `src/errors.py`에 있습니다. 문구를 고칠 때는 두 언어를 함께 고칩니다.
+
+첫 화면의 두 곳은 서버 코드와 자동으로 맞춰지지 않습니다. 손으로 맞춥니다.
+
+- 흐르는 낱말: 검사 종류를 늘리면 `web/lib/i18n.ts`의 `stream.rows`에서 그 종류의 `caught`를 `true`로 바꿉니다.
+- 예시 상자의 위험 설명: `src/explains.py`의 글을 옮겨 적은 것입니다. 한쪽을 고치면 `web/lib/i18n.ts`의 `preview`도 고칩니다.
