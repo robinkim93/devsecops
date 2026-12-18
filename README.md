@@ -6,6 +6,8 @@ GitHub 공개 저장소의 주소를 넣으면 코드에 적힌 API 키나 비�
 
 ![검사가 끝난 화면](images/scan-result.jpg)
 
+결과 화면 그림은 [gitleaks 저장소](https://github.com/gitleaks/gitleaks)를 검사한 것입니다. 그 저장소의 시험용 파일에서 찾은 자리가 나옵니다.
+
 ## 실행 방법
 
 [uv](https://docs.astral.sh/uv/), [gitleaks](https://github.com/gitleaks/gitleaks), [Node.js](https://nodejs.org/) 20.9 이상이 필요합니다. macOS에서는 Homebrew로 설치합니다.
