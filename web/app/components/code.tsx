@@ -19,7 +19,7 @@ export const CodeLine: React.FC<{ number: number; children: React.ReactNode }> =
 
 /** 가린 값. 길이는 실제 값과 관계없이 늘 같다. */
 export const Redacted: React.FC<{ label: string }> = ({ label }) => (
-  <span className="inline-block h-4 w-36 rounded-sm bg-zinc-300">
+  <span className="redacted inline-block h-4 w-36 rounded-sm bg-zinc-300">
     <span className="sr-only">{label}</span>
   </span>
 );

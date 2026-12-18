@@ -16,10 +16,92 @@ const ko = {
   home: {
     title: "코드에 남은 비밀번호를 찾아 드립니다",
     lead: "GitHub 공개 저장소의 주소를 넣으세요. 비밀번호와 API 키로 보이는 값의 위치와 고칠 순서를 알려 드립니다.",
+    stream: {
+      title: "보안 문제는 종류가 많습니다. Codestray는 그중 비밀 값을 찾습니다",
+      body: "아래에 흐르는 낱말은 코드에 생기는 보안 문제의 종류입니다. 가운데 선을 지나면 Codestray가 찾는 종류만 밝아집니다. 흐린 종류는 아직 검사하지 않습니다.",
+      found: {
+        title: "찾는 종류",
+        body: "코드에 적힌 비밀번호, API 키, 토큰, 개인 키 같은 비밀 값을 찾습니다.",
+      },
+      missed: {
+        title: "아직 찾지 않는 종류",
+        body: "SQL 인젝션 같은 코드의 허점은 찾지 않습니다. 취약한 라이브러리도 찾지 않습니다. 옛 커밋에 남은 비밀 값도 찾지 않습니다.",
+      },
+      rows: [
+        [
+          { label: "SQL 인젝션", caught: false },
+          { label: "코드에 적힌 비밀번호", caught: true },
+          { label: "취약한 라이브러리", caught: false },
+          { label: "XSS", caught: false },
+          { label: "AWS 액세스 키", caught: true },
+          { label: "권한 검사 누락", caught: false },
+          { label: "약한 암호화", caught: false },
+          { label: "JWT", caught: true },
+        ],
+        [
+          { label: "GitHub 토큰", caught: true },
+          { label: "명령어 인젝션", caught: false },
+          { label: "SSRF", caught: false },
+          { label: "API 키", caught: true },
+          { label: "옛 커밋에 남은 비밀 값", caught: false },
+          { label: "경로 조작", caught: false },
+          { label: "개인 키", caught: true },
+          { label: "CSRF", caught: false },
+        ],
+        [
+          { label: "입력값 검증 누락", caught: false },
+          { label: "Slack 토큰", caught: true },
+          { label: "안전하지 않은 역직렬화", caught: false },
+          { label: "열린 클라우드 저장소", caught: false },
+          { label: "curl 인증 헤더", caught: true },
+          { label: "디버그 모드 배포", caught: false },
+          { label: "Stripe 키", caught: true },
+          { label: "로그에 남은 개인정보", caught: false },
+        ],
+      ],
+    },
     exampleTitle: "값은 가리고, 위치와 고칠 방법을 알려 드립니다",
     exampleBody:
-      "코드에 비밀번호를 적으면 저장소를 보는 사람 모두가 그 값을 쓸 수 있습니다. 찾은 자리마다 왜 위험한지 한국어로 설명합니다. 코드 상자는 예시입니다.",
-    exampleFile: "예시: config.py",
+      "코드에 비밀번호를 적으면 저장소를 보는 사람 모두가 그 값을 쓸 수 있습니다. 찾은 자리마다 왜 위험한지 한국어로 설명합니다. 결과 화면은 예시입니다.",
+    preview: {
+      badge: "예시 화면",
+      tabs: ["주소 입력", "검사", "찾은 값", "고칠 순서"],
+      url: "https://github.com/your-name/shop-api",
+      files: [
+        "README.md",
+        "package.json",
+        "src/app.py",
+        "config.py",
+        "src/db/models.py",
+        "docker-compose.yml",
+        "src/routes/users.ts",
+        "src/auth.ts",
+        "tests/test_api.py",
+        ".github/workflows/ci.yaml",
+      ],
+      count: 3,
+      groups: [
+        {
+          rule: "generic-api-key",
+          explain:
+            "API 키나 비밀번호로 보이는 값이 코드에 있습니다. 진짜 키라면 이 값을 본 사람이 그 서비스를 마음대로 쓸 수 있습니다.",
+          file: "config.py",
+          lines: [12, 14],
+        },
+        {
+          rule: "jwt",
+          explain:
+            "로그인한 사용자를 증명하는 데 쓰는 값(JWT)이 코드에 있습니다. 유효 기간이 남았다면 이 값을 본 사람이 그 사용자로 요청을 보낼 수 있습니다.",
+          file: "src/auth.ts",
+          lines: [8],
+        },
+      ],
+      fixSteps: [
+        { name: "키 폐기", body: "값을 발급한 곳에서 이 값을 더는 쓸 수 없게 만드세요." },
+        { name: "코드에서 제거", body: "코드에 적힌 값을 지우세요. 새 값은 환경 변수로 넣으세요." },
+        { name: "커밋 기록에서 제거", body: "git의 옛 커밋에 남은 값도 지우세요." },
+      ],
+    },
     factsTitle: "검사하기 전에 알아 두세요",
     facts: [
       {
@@ -77,10 +159,92 @@ const en: typeof ko = {
   home: {
     title: "Find the passwords left in your code",
     lead: "Enter the address of a public GitHub repository. See where passwords and API keys appear, and what to fix first.",
+    stream: {
+      title: "Security problems come in many types. Codestray finds the secrets.",
+      body: "The words below are types of security problem found in code. After the centre line, only the types Codestray finds turn bright. The faded types are not scanned yet.",
+      found: {
+        title: "What it finds",
+        body: "Secrets written in the code: passwords, API keys, tokens and private keys.",
+      },
+      missed: {
+        title: "What it does not find yet",
+        body: "Flaws in the code such as SQL injection. Vulnerable libraries. Secrets left in old commits.",
+      },
+      rows: [
+        [
+          { label: "SQL injection", caught: false },
+          { label: "Password in code", caught: true },
+          { label: "Vulnerable library", caught: false },
+          { label: "XSS", caught: false },
+          { label: "AWS access key", caught: true },
+          { label: "Missing access check", caught: false },
+          { label: "Weak encryption", caught: false },
+          { label: "JWT", caught: true },
+        ],
+        [
+          { label: "GitHub token", caught: true },
+          { label: "Command injection", caught: false },
+          { label: "SSRF", caught: false },
+          { label: "API key", caught: true },
+          { label: "Secret in an old commit", caught: false },
+          { label: "Path traversal", caught: false },
+          { label: "Private key", caught: true },
+          { label: "CSRF", caught: false },
+        ],
+        [
+          { label: "Missing input validation", caught: false },
+          { label: "Slack token", caught: true },
+          { label: "Insecure deserialization", caught: false },
+          { label: "Open cloud storage", caught: false },
+          { label: "curl auth header", caught: true },
+          { label: "Debug mode in production", caught: false },
+          { label: "Stripe key", caught: true },
+          { label: "Personal data in logs", caught: false },
+        ],
+      ],
+    },
     exampleTitle: "The value stays hidden. You see where it is and how to fix it.",
     exampleBody:
-      "Anyone who can see a repository can use a password written in its code. Each result explains the risk in plain English. The code box is an example.",
-    exampleFile: "Example: config.py",
+      "Anyone who can see a repository can use a password written in its code. Each result explains the risk in plain English. The results shown are an example.",
+    preview: {
+      badge: "Example",
+      tabs: ["Address", "Scan", "Findings", "Fixes"],
+      url: "https://github.com/your-name/shop-api",
+      files: [
+        "README.md",
+        "package.json",
+        "src/app.py",
+        "config.py",
+        "src/db/models.py",
+        "docker-compose.yml",
+        "src/routes/users.ts",
+        "src/auth.ts",
+        "tests/test_api.py",
+        ".github/workflows/ci.yaml",
+      ],
+      count: 3,
+      groups: [
+        {
+          rule: "generic-api-key",
+          explain:
+            "A value that looks like an API key or password is in the code. If it is real, anyone who sees it can use that service as you.",
+          file: "config.py",
+          lines: [12, 14],
+        },
+        {
+          rule: "jwt",
+          explain:
+            "The code contains a JWT, a value that proves who a signed-in user is. If it has not expired, anyone who sees it can send requests as that user.",
+          file: "src/auth.ts",
+          lines: [8],
+        },
+      ],
+      fixSteps: [
+        { name: "Revoke the key", body: "Disable the value where it was issued." },
+        { name: "Remove it from the code", body: "Delete the value. Put the new one in an environment variable." },
+        { name: "Remove it from the commit history", body: "Delete the value from old git commits too." },
+      ],
+    },
     factsTitle: "Before you scan",
     facts: [
       {

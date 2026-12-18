@@ -1,10 +1,10 @@
-import { CodeBox, CodeLine, Redacted } from "@components/code";
+import { ResultPreview } from "@components/result-preview";
+import { ThreatStream } from "@components/threat-stream";
 import { ScanForm } from "@components/scan-form";
 import { messages, type Lang } from "@lib/i18n";
 
 export const Home: React.FC<{ lang: Lang }> = ({ lang }) => {
   const t = messages[lang].home;
-  const hidden = <Redacted label={messages[lang].result.redacted} />;
   return (
     <div className="px-6 pb-24">
       <section className="mx-auto flex max-w-3xl flex-col items-center justify-center pb-16 pt-12 sm:min-h-[88vh] sm:pb-8 sm:pt-28">
@@ -19,26 +19,9 @@ export const Home: React.FC<{ lang: Lang }> = ({ lang }) => {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-5xl items-center gap-10 border-t border-zinc-500/10 py-20 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold leading-snug tracking-tight text-zinc-100">
-            {t.exampleTitle}
-          </h2>
-          <p className="mt-4 leading-7 text-zinc-400">
-            {t.exampleBody}
-          </p>
-        </div>
-        <CodeBox title={t.exampleFile}>
-          <CodeLine number={11}>DB_HOST = &quot;localhost&quot;</CodeLine>
-          <CodeLine number={12}>
-            DB_PASSWORD = {hidden}
-          </CodeLine>
-          <CodeLine number={13}>DB_PORT = 5432</CodeLine>
-          <CodeLine number={14}>
-            API_KEY = {hidden}
-          </CodeLine>
-        </CodeBox>
-      </section>
+      <ThreatStream lang={lang} />
+
+      <ResultPreview lang={lang} />
 
       <section className="mx-auto max-w-5xl border-t border-zinc-500/10 py-20">
         <h2 className="text-3xl font-bold tracking-tight text-zinc-100">{t.factsTitle}</h2>

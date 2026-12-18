@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { href, messages, type Lang } from "@lib/i18n";
+import { Logo } from "@components/logo";
 
 const linkClass = (current: boolean) =>
   `flex items-center px-2 py-2 text-sm duration-150 hover:text-zinc-50 sm:px-3 sm:text-base ${
@@ -25,8 +26,9 @@ export const Header: React.FC<{ lang: Lang }> = ({ lang }) => {
           <Link
             href={href(lang, "/")}
             className="text-2xl font-semibold tracking-tight text-zinc-100 duration-150 hover:text-white"
+            aria-label="Codestray"
           >
-            Codestray
+            <Logo />
           </Link>
           <nav>
             <ul className="flex flex-wrap items-center justify-end gap-1 sm:gap-4">
