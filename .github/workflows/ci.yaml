@@ -28,3 +28,13 @@ jobs:
           scan-type: fs
           scan-ref: .
           scanners: vuln
+  trivy-image-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: create image
+        run: docker build -t codestray-worker .
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with: 
+          image-ref: codestray-worker:latest
+          scan-type: image
