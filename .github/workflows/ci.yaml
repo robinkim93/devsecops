@@ -38,3 +38,14 @@ jobs:
         with: 
           image-ref: codestray-worker:latest
           scan-type: image
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: run checkov action
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: infra
+          framework: terraform
+          quiet: true
+          soft_fail: true
