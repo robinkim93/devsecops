@@ -33,9 +33,6 @@ resource "aws_s3_bucket_versioning" "tfstate" {
 
 resource "aws_s3_bucket" "trail_log" {
   bucket = "codestray-trail-log-${data.aws_caller_identity.current.account_id}"
-  tags = {
-    Project = "codestray"
-  }
 }
 
 resource "aws_cloudtrail" "codestray_trail_log" {
@@ -131,7 +128,7 @@ data "aws_iam_policy_document" "github_OIDC_role_policy" {
 data "aws_iam_policy_document" "github_OIDC_role_permission" {
   statement {
     effect    = "Allow"
-    actions   = ["s3:ListBucket", "s3:PutObjectTagging"]
+    actions   = ["s3:ListBucket", "s3:PutBucketTagging"]
     resources = [aws_s3_bucket.tfstate.arn]
   }
 
