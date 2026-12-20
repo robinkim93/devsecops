@@ -157,4 +157,70 @@ resource "aws_iam_role_policy_attachment" "github_OIDC_readonlyaccess_policy" {
   policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 }
 
+resource "aws_budgets_budget" "zero_spend" {
+  billing_view_arn  = "arn:aws:billing::259974370139:billingview/primary"
+  name              = "My Zero-Spend Budget"
+  budget_type       = "COST"
+  limit_amount      = "1"
+  limit_unit        = "USD"
+  time_period_start = "2026-12-01_00:00"
+  time_unit         = "MONTHLY"
+
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 0.01
+    threshold_type             = "ABSOLUTE_VALUE"
+    notification_type          = "ACTUAL"
+    subscriber_email_addresses = ["kal6529@gmail.com"]
+  }
+}
+
+resource "aws_budgets_budget" "monthly_budget" {
+  billing_view_arn  = "arn:aws:billing::259974370139:billingview/primary"
+  name              = "My Monthly Cost Budget"
+  metrics           = ["UnblendedCost"]
+  budget_type       = "COST"
+  limit_amount      = "10"
+  limit_unit        = "USD"
+  time_period_start = "2026-12-01_00:00"
+  time_unit         = "MONTHLY"
+
+  filter_expression {
+    not {
+      dimensions {
+        key           = "RECORD_TYPE"
+        match_options = []
+        values = [
+          "Credit",
+          "Refund",
+        ]
+      }
+    }
+  }
+
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 85
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "ACTUAL"
+    subscriber_email_addresses = ["kal6529@gmail.com"]
+  }
+
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "ACTUAL"
+    subscriber_email_addresses = ["kal6529@gmail.com"]
+  }
+
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "FORECASTED"
+    subscriber_email_addresses = ["kal6529@gmail.com"]
+  }
+}
+
 
