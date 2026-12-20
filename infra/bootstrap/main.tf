@@ -116,7 +116,7 @@ data "aws_iam_policy_document" "github_OIDC_role_policy" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:robinkim93/devsecops:ref:refs/heads/main"]
+      values   = ["repo:robinkim93@93716368/devsecops@1493966211:ref:refs/heads/main"]
     }
   }
 }
