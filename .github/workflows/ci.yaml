@@ -81,5 +81,4 @@ jobs:
         id: plan
         run: terraform plan -no-color -input=false
         working-directory: infra/bootstrap
-        continue-on-error: true
 
