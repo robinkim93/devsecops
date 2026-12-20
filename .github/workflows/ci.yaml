@@ -49,3 +49,18 @@ jobs:
           framework: terraform
           quiet: true
           soft_fail: true
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: assume deploy role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::259974370139:role/GithubOIDCRole
+          aws-region: ap-northeast-2
+      - name: show caller identity
+        run: aws sts get-caller-identity
+
