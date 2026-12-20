@@ -29,9 +29,6 @@ resource "aws_s3_bucket_versioning" "tfstate" {
 
 resource "aws_s3_bucket" "trail_log" {
   bucket = "codestray-trail-log-${data.aws_caller_identity.current.account_id}"
-  tags = {
-    Project = "codestray"
-  }
 }
 
 resource "aws_cloudtrail" "codestray_trail_log" {
