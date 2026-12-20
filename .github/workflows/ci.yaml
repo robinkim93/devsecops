@@ -69,14 +69,17 @@ jobs:
           terraform_version: "1.10.0"
       - name: Terraform Init
         id: init
-        run: infra/bootstrap/terraform init -input=false
+        run: infra/terraform init -input=false
+        working-directory: infra/bootstrap
 
       - name: Terraform Validate
         id: validate
-        run: infra/bootstrap/terraform validate -no-color
+        run: terraform validate -no-color
+        working-directory: infra/bootstrap
 
       - name: Terraform Plan
         id: plan
-        run: infra/bootstrap/terraform plan -no-color -input=false
+        run: terraform plan -no-color -input=false
+        working-directory: infra/bootstrap
         continue-on-error: true
 
