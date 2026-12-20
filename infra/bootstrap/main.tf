@@ -5,6 +5,10 @@ data "aws_partition" "current" {}
 resource "aws_s3_bucket" "tfstate" {
   bucket = "codestray-tfstate-${data.aws_caller_identity.current.account_id}"
 
+  tags = {
+    Project = "codestray"
+  }
+
   lifecycle {
     prevent_destroy = true
   }
