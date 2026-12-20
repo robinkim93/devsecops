@@ -1,5 +1,6 @@
-data "aws_caller_identity" "current" {
-}
+data "aws_region" "current" {}
+data "aws_caller_identity" "current" {}
+data "aws_partition" "current" {}
 
 resource "aws_s3_bucket" "tfstate" {
   bucket = "codestray-tfstate-${data.aws_caller_identity.current.account_id}"
@@ -25,3 +26,104 @@ resource "aws_s3_bucket_versioning" "tfstate" {
     status = "Enabled"
   }
 }
+
+resource "aws_s3_bucket" "trail_log" {
+  bucket = "codestray-trail-log-${data.aws_caller_identity.current.account_id}"
+}
+
+resource "aws_cloudtrail" "codestray_trail_log" {
+  name                  = "codestray-trail-log"
+  s3_bucket_name        = aws_s3_bucket.trail_log.id
+  is_multi_region_trail = true
+
+  depends_on = [aws_s3_bucket_policy.codestray_bucket_policy]
+}
+
+data "aws_iam_policy_document" "codestray_bucket_policy" {
+  statement {
+    sid    = "AWSCloudTrailAclcheck"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions   = ["s3:GetBucketAcl"]
+    resources = [aws_s3_bucket.trail_log.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = ["arn:${data.aws_partition.current.partition}:cloudtrail:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:trail/codestray-trail-log"]
+    }
+  }
+
+  statement {
+    sid    = "AWSCloudTrailWrite"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.trail_log.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:x-amz-acl"
+      values   = ["bucket-owner-full-control"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = ["arn:${data.aws_partition.current.partition}:cloudtrail:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:trail/codestray-trail-log"]
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "codestray_bucket_policy" {
+  policy = data.aws_iam_policy_document.codestray_bucket_policy.json
+  bucket = aws_s3_bucket.trail_log.id
+}
+
+resource "aws_iam_openid_connect_provider" "github_OIDC_provider" {
+  url = "https://token.actions.githubusercontent.com"
+
+  client_id_list = [
+    "sts.amazonaws.com",
+  ]
+}
+
+data "aws_iam_policy_document" "github_OIDC_role_policy" {
+  statement {
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github_OIDC_provider.arn]
+    }
+
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:robinkim93/devsecops:ref:refs/heads/main"]
+    }
+  }
+}
+
+resource "aws_iam_role" "github_OIDC_role" {
+  name               = "GithubOIDCRole"
+  assume_role_policy = data.aws_iam_policy_document.github_OIDC_role_policy.json
+}
+
+
