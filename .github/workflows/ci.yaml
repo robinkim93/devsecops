@@ -51,6 +51,12 @@ jobs:
           soft_fail: true
   deploy:
     if: github.ref == 'refs/heads/main'
+    needs:
+      - gitleaks-detect
+      - semgrep-scan
+      - trivy-scan
+      - trivy-image-scan
+      - checkov
     runs-on: ubuntu-latest
     permissions:
       id-token: write
