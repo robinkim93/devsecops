@@ -152,4 +152,9 @@ resource "aws_iam_role_policy" "github_OIDC_role_policy" {
   policy = data.aws_iam_policy_document.github_OIDC_role_permission.json
 }
 
+resource "aws_iam_role_policy_attachment" "github_OIDC_readonlyaccess_policy" {
+  role       = aws_iam_role.github_OIDC_role.name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}
+
 
