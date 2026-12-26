@@ -139,6 +139,12 @@ data "aws_iam_policy_document" "github_OIDC_role_permission" {
     actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
     resources = ["${aws_s3_bucket.tfstate.arn}/prod/terraform.tfstate.tflock"]
   }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["s3:*"]
+    resources = ["${aws_s3_bucket.code_bucket.arn}", "${aws_s3_bucket.code_bucket.arn}/*"]
+  }
 }
 
 resource "aws_iam_role" "github_OIDC_role" {
