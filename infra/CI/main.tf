@@ -24,3 +24,14 @@ resource "aws_s3_bucket_lifecycle_configuration" "code_bucket" {
     status = "Enabled"
   }
 }
+
+resource "aws_dynamodb_table" "code_stray_result_db" {
+  name         = "Results"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "scan_id"
+
+  attribute {
+    name = "scan_id"
+    type = "S"
+  }
+}
