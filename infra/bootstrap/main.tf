@@ -157,6 +157,12 @@ data "aws_iam_policy_document" "github_OIDC_role_permission" {
     actions   = ["s3:*"]
     resources = ["arn:aws:s3:::codestray-code-bucket-${data.aws_caller_identity.current.account_id}", "arn:aws:s3:::codestray-code-bucket-${data.aws_caller_identity.current.account_id}/*"]
   }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["dynamodb:CreateTable", "dynamodb:DeleteTable", "dynamodb:UpdateTable"]
+    resources = ["arn:aws:dynamodb:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:table/Results"]
+  }
 }
 
 resource "aws_iam_role" "github_OIDC_role" {
