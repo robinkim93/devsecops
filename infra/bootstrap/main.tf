@@ -142,8 +142,20 @@ data "aws_iam_policy_document" "github_OIDC_role_permission" {
 
   statement {
     effect    = "Allow"
+    actions   = ["s3:GetObject", "s3:PutObject"]
+    resources = ["${aws_s3_bucket.tfstate.arn}/prod/CI/terraform.tfstate"]
+  }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+    resources = ["${aws_s3_bucket.tfstate.arn}/prod/CI/terraform.tfstate.tflock"]
+  }
+
+  statement {
+    effect    = "Allow"
     actions   = ["s3:*"]
-    resources = ["${aws_s3_bucket.code_bucket.arn}", "${aws_s3_bucket.code_bucket.arn}/*"]
+    resources = ["arn:aws:s3:::codestray-code-bucket-${data.aws_caller_identity.current.account_id}", "arn:aws:s3:::codestray-code-bucket-${data.aws_caller_identity.current.account_id}/*"]
   }
 }
 
@@ -228,9 +240,3 @@ resource "aws_budgets_budget" "monthly_budget" {
     subscriber_email_addresses = ["kal6529@gmail.com"]
   }
 }
-
-resource "aws_s3_bucket" "code_bucket" {
-  bucket = "codestray-code-bucket-${data.aws_caller_identity.current.account_id}"
-}
-
-

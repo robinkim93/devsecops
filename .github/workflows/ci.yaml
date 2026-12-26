@@ -76,22 +76,22 @@ jobs:
       - name: Terraform Init
         id: init
         run: terraform init -input=false
-        working-directory: infra/bootstrap
+        working-directory: infra/CI
 
       - name: Terraform Validate
         id: validate
         run: terraform validate -no-color
-        working-directory: infra/bootstrap
+        working-directory: infra/CI
 
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -input=false -out=tfplan
-        working-directory: infra/bootstrap
+        working-directory: infra/CI
 
       - name: Terraform Apply
         id: apply
         run: terraform apply -input=false tfplan
-        working-directory: infra/bootstrap  
+        working-directory: infra/CI
 
 
 
